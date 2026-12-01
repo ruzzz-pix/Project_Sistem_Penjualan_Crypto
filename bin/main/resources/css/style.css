@@ -1,0 +1,141 @@
+/* Tampilan Sistem Penjualan Crypto - gaya dashboard seperti contoh materi TM13 */
+
+.root-pane {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #f4f6f8;
+}
+
+/* sidebar kiri */
+.sidebar {
+    -fx-background-color: #2c3e50;
+}
+
+.sidebar-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.sidebar-user {
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+}
+
+.sidebar-note {
+    -fx-text-fill: #8fa3b8;
+    -fx-font-size: 11px;
+}
+
+.sidebar-separator .line {
+    -fx-border-color: #4b6075;
+}
+
+.menu-button {
+    -fx-background-color: #ecf0f1;
+    -fx-text-fill: #2c3e50;
+    -fx-alignment: center-left;
+    -fx-padding: 7 12 7 12;
+    -fx-background-radius: 3;
+    -fx-cursor: hand;
+}
+
+.menu-button:hover {
+    -fx-background-color: #ffffff;
+}
+
+/* isi tab */
+.tab-content {
+    -fx-background-color: #f4f6f8;
+}
+
+.card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 6;
+    -fx-border-color: #dde3ea;
+    -fx-border-radius: 6;
+    -fx-padding: 14;
+}
+
+.section-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+.status-label {
+    -fx-text-fill: #5a6b7c;
+}
+
+.hint-label {
+    -fx-text-fill: #7f8c8d;
+    -fx-font-size: 12px;
+}
+
+.total-label {
+    -fx-text-fill: #2c3e50;
+    -fx-font-weight: bold;
+}
+
+/* tombol */
+.custom-button {
+    -fx-background-color: #4a90d9;
+    -fx-text-fill: #ffffff;
+    -fx-padding: 8 18 8 18;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+}
+
+.custom-button:hover {
+    -fx-background-color: #357abd;
+}
+
+.danger-button {
+    -fx-background-color: #d9534f;
+    -fx-text-fill: #ffffff;
+    -fx-padding: 8 18 8 18;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+}
+
+.danger-button:hover {
+    -fx-background-color: #c0392b;
+}
+
+.secondary-button {
+    -fx-background-color: #95a5a6;
+    -fx-text-fill: #ffffff;
+    -fx-padding: 8 18 8 18;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #7f8c8d;
+}
+
+/* tabel */
+.table-view .column-header .label {
+    -fx-font-weight: bold;
+}
+
+/* struk pakai huruf monospace supaya kolomnya rapi */
+.struk {
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 13px;
+}
+
+/* form login */
+.login-container {
+    -fx-background-color: #ffffff;
+}
+
+.login-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+.error-text {
+    -fx-text-fill: #d9534f;
+}

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Tab Beli Crypto (sisi pembeli): pilih produk, isi jumlah dan wallet tujuan, masukkan ke keranjang, lalu bayar.
+     Satu pesanan bisa berisi beberapa aset sekaligus, tiap aset punya wallet tujuan sendiri. -->
+<VBox spacing="12.0" styleClass="tab-content" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="main.java.controller.BeliCryptoController">
+    <padding>
+        <Insets bottom="16.0" left="20.0" right="20.0" top="16.0" />
+    </padding>
+    <children>
+        <GridPane hgap="12.0" vgap="10.0">
+            <columnConstraints>
+                <ColumnConstraints minWidth="110.0" prefWidth="110.0" />
+                <ColumnConstraints prefWidth="320.0" />
+            </columnConstraints>
+            <children>
+                <Label text="Nama:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <TextField fx:id="txtNama" promptText="Nama kamu" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                <Label text="Produk:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <TextField fx:id="txtProduk" editable="false" promptText="Klik salah satu baris di tabel produk" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                <Label text="Jumlah:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <TextField fx:id="txtJumlah" promptText="contoh: 0,5" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                <Label text="Wallet tujuan:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                <TextField fx:id="txtWalletTujuan" promptText="alamat wallet sesuai jaringan aset, misalnya bc1q... untuk BTC" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            </children>
+        </GridPane>
+
+        <HBox spacing="10.0">
+            <children>
+                <Button text="Tambah ke Keranjang" onAction="#handleTambahKeranjang" styleClass="secondary-button" />
+                <Button text="Bersihkan Form" onAction="#handleBersihkan" styleClass="secondary-button" />
+                <Button text="Muat Ulang Produk" onAction="#handleMuatUlang" styleClass="secondary-button" />
+            </children>
+        </HBox>
+
+        <Label fx:id="lblStatus" styleClass="status-label" />
+
+        <HBox spacing="16.0" VBox.vgrow="ALWAYS">
+            <children>
+                <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Label text="Daftar Produk" styleClass="section-title" />
+                        <TableView fx:id="tblProduk" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn text="Aset" prefWidth="90.0">
+                                    <cellValueFactory><PropertyValueFactory property="namaAset" /></cellValueFactory>
+                                </TableColumn>
+                                <TableColumn fx:id="colHarga" text="Harga / Unit" prefWidth="160.0" />
+                                <TableColumn fx:id="colStok" text="Stok Tersedia" prefWidth="120.0" />
+                            </columns>
+                        </TableView>
+                    </children>
+                </VBox>
+
+                <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Label text="Keranjang" styleClass="section-title" />
+                        <TableView fx:id="tblKeranjang" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colItemAset" text="Aset" prefWidth="60.0" />
+                                <TableColumn fx:id="colItemJumlah" text="Jumlah" prefWidth="80.0" />
+                                <TableColumn fx:id="colItemWallet" text="Wallet Tujuan" prefWidth="160.0" />
+                                <TableColumn fx:id="colItemSubtotal" text="Subtotal" prefWidth="140.0" />
+                            </columns>
+                        </TableView>
+                        <HBox spacing="10.0">
+                            <children>
+                                <Button text="Hapus Item" onAction="#handleHapusItem" styleClass="secondary-button" />
+                                <Button text="Kosongkan Keranjang" onAction="#handleKosongkan" styleClass="secondary-button" />
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+
+        <Label fx:id="lblTotal" styleClass="total-label" />
+        <Label fx:id="lblRekening" wrapText="true" styleClass="status-label" />
+        <HBox spacing="10.0">
+            <children>
+                <Button text="Bayar Sekarang" onAction="#handleBeli" styleClass="custom-button" />
+            </children>
+        </HBox>
+    </children>
+</VBox>

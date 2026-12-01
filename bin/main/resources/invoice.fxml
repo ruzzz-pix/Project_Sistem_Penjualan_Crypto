@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Jendela tagihan / invoice. Isinya dari tagihan() atau struk() (interface Cetak) -->
+<VBox spacing="12.0" styleClass="root-pane" stylesheets="@css/style.css"
+      xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="main.java.controller.InvoiceController">
+    <padding>
+        <Insets bottom="16.0" left="18.0" right="18.0" top="16.0" />
+    </padding>
+    <children>
+        <Label fx:id="lblJudul" styleClass="section-title" />
+        <TextArea fx:id="txtStruk" editable="false" prefWidth="560.0" prefHeight="470.0" styleClass="struk" VBox.vgrow="ALWAYS" />
+        <HBox spacing="10.0">
+            <children>
+                <Button text="Cetak / PDF" onAction="#handleCetak" styleClass="custom-button" />
+                <Button text="Salin Teks" onAction="#handleSalin" styleClass="secondary-button" />
+                <Button text="Tutup" onAction="#handleTutup" styleClass="secondary-button" />
+            </children>
+        </HBox>
+    </children>
+</VBox>

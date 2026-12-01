@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Tab Kelola Pihak: Customer dan Penjual (turunan Person) -->
+<VBox spacing="12.0" styleClass="tab-content" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="main.java.controller.PihakTableController">
+    <padding>
+        <Insets bottom="16.0" left="20.0" right="20.0" top="16.0" />
+    </padding>
+    <children>
+        <!-- 1. Form -->
+        <GridPane hgap="12.0" vgap="10.0">
+            <columnConstraints>
+                <ColumnConstraints minWidth="110.0" prefWidth="110.0" />
+                <ColumnConstraints prefWidth="320.0" />
+            </columnConstraints>
+            <children>
+                <Label text="Kode:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <TextField fx:id="txtKode" promptText="Kosongkan untuk kode otomatis" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                <Label text="Nama:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <TextField fx:id="txtNama" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                <Label text="Peran:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <ComboBox fx:id="cbPeran" value="Customer" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Customer" />
+                            <String fx:value="Penjual" />
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+            </children>
+        </GridPane>
+
+        <!-- field khusus Customer -->
+        <GridPane fx:id="boxCustomer" hgap="12.0" vgap="10.0">
+            <columnConstraints>
+                <ColumnConstraints minWidth="110.0" prefWidth="110.0" />
+                <ColumnConstraints prefWidth="320.0" />
+            </columnConstraints>
+            <children>
+                <Label text="Alamat Wallet:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <TextField fx:id="txtWallet" promptText="contoh: 0xAbC123" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+            </children>
+        </GridPane>
+
+        <!-- field khusus Penjual -->
+        <GridPane fx:id="boxPenjual" hgap="12.0" vgap="10.0">
+            <columnConstraints>
+                <ColumnConstraints minWidth="110.0" prefWidth="110.0" />
+                <ColumnConstraints prefWidth="320.0" />
+            </columnConstraints>
+            <children>
+                <Label text="Perusahaan:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <TextField fx:id="txtPerusahaan" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                <Label text="Username:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <TextField fx:id="txtUsername" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                <Label text="Password:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <PasswordField fx:id="txtPassword" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                <Label text="Rekening:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                <ComboBox fx:id="cbRekening" maxWidth="Infinity" promptText="Pilih rekening" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            </children>
+        </GridPane>
+
+        <HBox spacing="10.0">
+            <padding>
+                <Insets left="122.0" />
+            </padding>
+            <children>
+                <Button text="Submit" onAction="#handleSubmit" styleClass="custom-button" />
+                <Button text="Update" onAction="#handleUpdate" styleClass="custom-button" />
+                <Button text="Delete" onAction="#handleDelete" styleClass="danger-button" />
+                <Button text="Bersihkan" onAction="#handleBersihkan" styleClass="secondary-button" />
+            </children>
+        </HBox>
+
+        <Label fx:id="lblStatus" styleClass="status-label" />
+
+        <!-- 2. Tabel -->
+        <TableView fx:id="tblPihak" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn text="Kode" prefWidth="90.0">
+                    <cellValueFactory><PropertyValueFactory property="kode" /></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Nama" prefWidth="180.0">
+                    <cellValueFactory><PropertyValueFactory property="nama" /></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="colPeran" text="Peran" prefWidth="100.0" />
+                <TableColumn fx:id="colLainnya" text="Lainnya" prefWidth="330.0" />
+            </columns>
+        </TableView>
+    </children>
+</VBox>

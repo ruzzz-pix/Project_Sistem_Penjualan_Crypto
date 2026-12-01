@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Tab Retur & Komplain (sisi pembeli).
+     Pesanan diambil dari transaksi SELESAI milik wallet yang diisi, lalu pembeli memilih barangnya. -->
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="main.java.controller.ReturPembeliController">
+    <content>
+        <VBox spacing="12.0" styleClass="tab-content">
+            <padding>
+                <Insets bottom="16.0" left="20.0" right="20.0" top="16.0" />
+            </padding>
+            <children>
+                <HBox spacing="10.0" alignment="CENTER_LEFT">
+                    <children>
+                        <Label text="Alamat Wallet:" />
+                        <TextField fx:id="txtWallet" promptText="wallet yang dipakai waktu membeli" prefWidth="300.0" />
+                        <Button text="Cari Pesanan Saya" onAction="#handleCari" styleClass="custom-button" />
+                    </children>
+                </HBox>
+                <Label fx:id="lblStatus" wrapText="true" styleClass="status-label" />
+
+                <HBox spacing="16.0">
+                    <children>
+                        <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                            <children>
+                                <Label text="1. Pilih pesanan (status SELESAI)" styleClass="section-title" />
+                                <TableView fx:id="tblPesanan" prefHeight="180.0">
+                                    <columns>
+                                        <TableColumn text="Invoice" prefWidth="90.0">
+                                            <cellValueFactory><PropertyValueFactory property="invoiceNo" /></cellValueFactory>
+                                        </TableColumn>
+                                        <TableColumn text="Waktu Beli" prefWidth="130.0">
+                                            <cellValueFactory><PropertyValueFactory property="tanggalWaktu" /></cellValueFactory>
+                                        </TableColumn>
+                                        <TableColumn fx:id="colPesananAset" text="Aset Dibeli" prefWidth="180.0" />
+                                    </columns>
+                                </TableView>
+                            </children>
+                        </VBox>
+                        <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                            <children>
+                                <Label text="2. Pilih barang yang diretur" styleClass="section-title" />
+                                <TableView fx:id="tblItem" prefHeight="180.0">
+                                    <columns>
+                                        <TableColumn fx:id="colItemAset" text="Aset" prefWidth="70.0" />
+                                        <TableColumn fx:id="colItemJumlah" text="Dibeli" prefWidth="90.0" />
+                                        <TableColumn fx:id="colItemHarga" text="Harga Beli" prefWidth="130.0" />
+                                        <TableColumn fx:id="colItemRetur" text="Sudah Diretur" prefWidth="110.0" />
+                                    </columns>
+                                </TableView>
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+
+                <Label text="3. Isi pengajuan" styleClass="section-title" />
+                <GridPane hgap="12.0" vgap="10.0">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="150.0" prefWidth="150.0" />
+                        <ColumnConstraints prefWidth="360.0" />
+                    </columnConstraints>
+                    <children>
+                        <Label text="Barang:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <TextField fx:id="txtBarang" editable="false" promptText="pilih di tabel barang" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                        <Label text="Jumlah diretur:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <TextField fx:id="txtJumlah" promptText="contoh: 0,1" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                        <Label text="Alasan / keluhan:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                        <TextArea fx:id="txtAlasan" prefRowCount="3" wrapText="true" promptText="contoh: aset belum masuk ke wallet" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                        <Label text="Minta diselesaikan:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                        <ComboBox fx:id="cbPenyelesaian" maxWidth="Infinity" promptText="pilih kirim ulang atau refund" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                        <Label text="Bank (refund):" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                        <TextField fx:id="txtBank" promptText="contoh: BCA" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+                        <Label text="No. rekening (refund):" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                        <TextField fx:id="txtNomorRekening" promptText="6 sampai 20 digit angka" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+
+                        <Label text="Atas nama (refund):" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                        <TextField fx:id="txtAtasNama" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                    </children>
+                </GridPane>
+                <Label wrapText="true" styleClass="hint-label"
+                       text="Rekening wajib diisi walaupun memilih kirim ulang. Kalau aset tidak bisa dikirim ulang (misalnya stok habis), uangnya dikembalikan ke rekening ini." />
+                <HBox spacing="10.0">
+                    <children>
+                        <Button text="Ajukan Retur / Komplain" onAction="#handleAjukan" styleClass="custom-button" />
+                        <Button text="Bersihkan" onAction="#handleBersihkan" styleClass="secondary-button" />
+                    </children>
+                </HBox>
+
+                <Label text="Riwayat retur saya" styleClass="section-title" />
+                <TableView fx:id="tblRiwayat" prefHeight="170.0">
+                    <columns>
+                        <TableColumn text="Kode" prefWidth="80.0">
+                            <cellValueFactory><PropertyValueFactory property="kode" /></cellValueFactory>
+                        </TableColumn>
+                        <TableColumn fx:id="colRiwayatInvoice" text="Invoice" prefWidth="80.0" />
+                        <TableColumn fx:id="colRiwayatBarang" text="Barang" prefWidth="120.0" />
+                        <TableColumn fx:id="colRiwayatPenyelesaian" text="Penyelesaian" prefWidth="130.0" />
+                        <TableColumn text="Status" prefWidth="100.0">
+                            <cellValueFactory><PropertyValueFactory property="status" /></cellValueFactory>
+                        </TableColumn>
+                    </columns>
+                </TableView>
+                <HBox spacing="10.0">
+                    <children>
+                        <Button text="Lihat Bukti Retur" onAction="#handleLihatBukti" styleClass="secondary-button" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </content>
+</ScrollPane>

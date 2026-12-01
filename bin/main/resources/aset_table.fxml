@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Tab Manage Product: katalog AsetDigital milik penjual yang login -->
+<VBox spacing="12.0" styleClass="tab-content" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="main.java.controller.AsetTableController">
+    <padding>
+        <Insets bottom="16.0" left="20.0" right="20.0" top="16.0" />
+    </padding>
+    <children>
+        <Label fx:id="lblPemilik" styleClass="section-title" />
+
+        <GridPane hgap="12.0" vgap="10.0">
+            <columnConstraints>
+                <ColumnConstraints minWidth="110.0" prefWidth="110.0" />
+                <ColumnConstraints prefWidth="320.0" />
+            </columnConstraints>
+            <children>
+                <Label text="Nama Aset:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <TextField fx:id="txtNama" promptText="contoh: BTC" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                <Label text="Harga / Unit:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <TextField fx:id="txtHarga" promptText="contoh: 1500000000" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                <Label text="Stok:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <TextField fx:id="txtStok" promptText="contoh: 2 atau 0,5" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            </children>
+        </GridPane>
+
+        <HBox spacing="10.0">
+            <padding>
+                <Insets left="122.0" />
+            </padding>
+            <children>
+                <Button text="Submit" onAction="#handleSubmit" styleClass="custom-button" />
+                <Button text="Update" onAction="#handleUpdate" styleClass="custom-button" />
+                <Button text="Delete" onAction="#handleDelete" styleClass="danger-button" />
+                <Button text="Bersihkan" onAction="#handleBersihkan" styleClass="secondary-button" />
+                <Button text="Muat Ulang" onAction="#handleMuatUlang" styleClass="secondary-button" />
+            </children>
+        </HBox>
+
+        <Label fx:id="lblStatus" styleClass="status-label" />
+
+        <TableView fx:id="tblAset" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn text="Nama Aset" prefWidth="140.0">
+                    <cellValueFactory><PropertyValueFactory property="namaAset" /></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="colHarga" text="Harga / Unit" prefWidth="200.0" />
+                <TableColumn fx:id="colStok" text="Stok" prefWidth="120.0" />
+                <TableColumn fx:id="colNilai" text="Nilai Stok" prefWidth="220.0" />
+            </columns>
+        </TableView>
+    </children>
+</VBox>

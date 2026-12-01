@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Jendela pembeli: tanpa login. Admin masuk lewat tombol Login Admin di sidebar. -->
+<HBox styleClass="root-pane" stylesheets="@css/style.css"
+      xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="main.java.controller.UserWindowController">
+    <children>
+        <VBox spacing="12.0" prefWidth="210.0" minWidth="210.0" styleClass="sidebar">
+            <padding>
+                <Insets bottom="24.0" left="18.0" right="18.0" top="28.0" />
+            </padding>
+            <children>
+                <Label text="CRYPTO HUB" styleClass="sidebar-title" />
+                <Separator styleClass="sidebar-separator" />
+                <Button text="Beli Crypto" onAction="#showBeliView" maxWidth="Infinity" styleClass="menu-button" />
+                <Button text="Histori Transaksi" onAction="#showHistoriView" maxWidth="Infinity" styleClass="menu-button" />
+                <Separator styleClass="sidebar-separator" />
+                <Label fx:id="lblUser" text="Hi, Tamu" styleClass="sidebar-user" />
+                <Button text="Login Admin" onAction="#handleLoginAdmin" maxWidth="Infinity" styleClass="menu-button" />
+            </children>
+        </VBox>
+
+        <TabPane fx:id="tabPane" HBox.hgrow="ALWAYS" tabClosingPolicy="ALL_TABS" />
+    </children>
+</HBox>
